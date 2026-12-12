@@ -1,2 +1,8 @@
-/* أطياب الكويت — لا توجد مفاتيح سرية في واجهة المتجر. */
-window.ATYAB_CONFIG={storeName:"أطياب الكويت",whatsappNumber:""};
+/* أطياب الكويت — إعدادات عامة غير سرية. */
+window.ATYAB_CONFIG={
+  neonDatabaseUrl:"https://ep-steep-sky-bgr9lt3w.c-9.eu-central-1.aws.neon.tech/atyab_alkuwait",
+  supabaseUrl:"https://ep-steep-sky-bgr9lt3w.c-9.eu-central-1.aws.neon.tech/atyab_alkuwait",
+  supabaseAnonKey:"neon-public",
+  whatsappNumber:"",
+  storeName:"أطياب الكويت"
+};
