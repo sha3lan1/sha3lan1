@@ -562,7 +562,7 @@
       if (link) link.href = href;
     });
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme.forest || '#193c34';
+    if (meta) meta.content = theme.forest || '#523a27';
   }
 
   async function loadProducts() {
@@ -571,28 +571,23 @@
     if (!root) return;
     if (errorBox) errorBox.hidden = true;
     root.setAttribute('aria-busy', 'true');
-
     try {
+      const db = window.ATYAB_DB || await window.ATYAB_DB_READY;
+      if (!db) throw new Error('Neon database client did not load.');
       const [settingsResponse, productsResponse] = await Promise.all([
-        fetch('/api/settings', { cache: 'no-store' }),
-        fetch('/api/products', { cache: 'no-store' })
+        db.from('atyab_kw_settings').select('whatsapp_number,theme_json').eq('id','main').maybeSingle(),
+        db.from('atyab_kw_products').select('id,name_ar,description_short,description,price_kwd,size,category,image_url,status,sort_order,created_at').eq('status','published').order('sort_order',{ascending:true}).order('created_at',{ascending:false})
       ]);
-      if (!settingsResponse.ok || !productsResponse.ok) throw new Error('تعذر تحميل بيانات المتجر.');
-      const storeSettings = await settingsResponse.json();
-      if (storeSettings) applyStoreSettings(storeSettings);
-      const data = await productsResponse.json();
-      state.products = Array.isArray(data) ? data : [];
+      if (settingsResponse.error) throw settingsResponse.error;
+      if (productsResponse.error) throw productsResponse.error;
+      if (settingsResponse.data) applyStoreSettings(settingsResponse.data);
+      state.products = Array.isArray(productsResponse.data) ? productsResponse.data : [];
       state.cart = state.cart.filter(item => state.products.some(product => String(product.id) === String(item.id)));
-      persistCart();
-      renderCategoryFilters();
-      renderProducts();
-      renderCart();
-
-      if (!state.products.length) {
-        root.append(createElement('div', 'empty-state', 'لا توجد منتجات منشورة حاليًا.'));
-      }
+      persistCart(); renderCategoryFilters(); renderProducts(); renderCart();
+      setText('#resultCount', state.products.length + ' عطر');
+      if (!state.products.length) root.append(createElement('div','empty-state','لا توجد منتجات منشورة حاليًا.'));
     } catch (error) {
-      console.error('Atyab storefront load failed:', error);
+      console.error('Atyab product loading failed:', error);
       root.setAttribute('aria-busy', 'false');
       root.replaceChildren();
       if (errorBox) errorBox.hidden = false;
