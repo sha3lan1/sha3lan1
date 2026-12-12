@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3d2b1d">
+  <meta name="description" content="أطياب الكويت — عطور مختارة ونفحات شرقية تعبّر عن الذوق والحضور.">
+  <meta property="og:title" content="أطياب الكويت | ATYAB AL KUWAIT">
+  <meta property="og:description" content="نفحات تليق بك. اكتشف عطور أطياب الكويت.">
+  <meta property="og:type" content="website">
+  <title>أطياب الكويت | ATYAB AL KUWAIT</title>
+  <link rel="icon" href="assets/logo.webp" type="image/webp">
+  <link rel="manifest" href="manifest.webmanifest?v=20261212-standalone">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800&family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261212-standalone">
+</head>
+<body class="site-body atyab-site">
+  <div class="topline">
+    <div class="topline-inner">
+      <span>عطور مختارة بعناية</span><i></i><span>الذوق الكويتي في كل نفحة</span><i></i><span>الطلب متاح عبر واتساب</span>
+    </div>
+  </div>
+
+  <header class="site-header atyab-header">
+    <div class="header-inner">
+      <button id="menuToggle" class="icon-button menu-button" type="button" aria-label="فتح القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a class="brand atyab-brand" href="#home" aria-label="أطياب الكويت — الرئيسية">
+        <img class="brand-logo" src="assets/logo.webp" alt="شعار أطياب الكويت">
+        <span class="brand-wordmark"><strong>أطياب الكويت</strong><small>ATYAB AL KUWAIT</small></span>
+      </a>
+      <nav id="mainNav" class="main-nav" aria-label="القائمة الرئيسية">
+        <a href="#home">الرئيسية</a><a href="#collection">العطور</a><a href="#categories">التصنيفات</a><a href="#story">عن أطياب</a><a href="#contact">تواصل معنا</a>
+      </nav>
+      <div class="header-actions">
+        <button id="searchToggle" class="icon-button" type="button" aria-label="بحث عن عطر"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m16 16 4.2 4.2"/></svg></button>
+        <button id="cartOpen" class="icon-button cart-button" type="button" aria-label="سلة التسوق، 0 منتجات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1 12h-15l1-12Z"/><path d="M9 8.5V6a3 3 0 0 1 6 0v2.5"/></svg><span id="cartCount" class="cart-count" aria-live="polite">0</span></button>
+      </div>
+    </div>
+    <div id="searchPanel" class="search-panel" hidden><div class="search-panel-inner"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m16 16 4.2 4.2"/></svg><input id="searchInput" type="search" placeholder="ابحث عن اسم العطر…" aria-label="ابحث عن عطر"><button id="searchClear" type="button" class="search-close">إغلاق</button></div></div>
+  </header>
+
+  <main>
+    <section id="home" class="hero-section atyab-hero">
+      <div class="hero-photo"><img src="assets/booth.webp" alt="بوث أطياب الكويت للعطور" fetchpriority="high"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span></span> ATYAB AL KUWAIT</p>
+          <h1>نفحاتٌ<br><em>تليق بك.</em></h1>
+          <p class="hero-description">من تفاصيل العطر إلى حضوره، اكتشف تشكيلة أطياب الكويت من العطور والنفحات الشرقية، واختر ما يشبه ذوقك.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#collection">اكتشف العطور <span aria-hidden="true">←</span></a>
+            <a class="hero-text-link" href="#story">حكاية أطياب <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-footnote"><span class="hero-footnote-mark">✦</span> أطياب الكويت — حضور يُعرَف من أثره</div>
+        </div>
+        <div class="hero-brand-card">
+          <img src="assets/logo.webp" alt="شعار أطياب الكويت">
+          <span>THE ART OF PERFUME</span>
+        </div>
+      </div>
+      <div class="hero-index"><span>01</span><i></i><span>ATYAB KUWAIT</span></div>
+    </section>
+
+    <section id="categories" class="categories-section atyab-section">
+      <div class="section-heading atyab-section-heading">
+        <div><p class="section-kicker">تصفّح حسب ذوقك</p><h2>اختَر <em>نفحتك</em></h2></div>
+        <p class="section-description">كل عطر له طابعه الخاص. ابدأ من التصنيف الأقرب إليك.</p>
+      </div>
+      <div id="categoryFilters" class="category-filters atyab-filters" aria-label="تصفية العطور"><button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">كل العطور</button></div>
+    </section>
+
+    <section id="collection" class="collection-section atyab-collection">
+      <div class="collection-inner">
+        <div class="collection-heading atyab-section-heading">
+          <div><p class="section-kicker">مختارات أطياب الكويت</p><h2>عطور <em>المجموعة</em></h2><p class="section-description">اكتشف التفاصيل، شاهد الصور، وأضف اختيارك إلى السلة.</p></div>
+          <div class="collection-meta"><span id="resultCount">جاري تحميل العطور…</span><span class="collection-mark">AK / 01</span></div>
+        </div>
+        <div class="collection-note"><span class="collection-note-line"></span><span>تشكيلة أطياب الكويت</span><span class="collection-note-line"></span></div>
+        <div id="products" class="products-grid atyab-products" aria-live="polite" aria-busy="true"><div class="product-skeleton"></div><div class="product-skeleton"></div><div class="product-skeleton"></div><div class="product-skeleton"></div></div>
+        <div id="productsError" class="products-error" hidden><strong>تعذر تحميل العطور حاليًا</strong><p>تحقق من الاتصال ثم أعد المحاولة.</p><button id="retryProducts" class="button button-outline" type="button">إعادة المحاولة</button></div>
+      </div>
+    </section>
+
+    <section id="story" class="story-section atyab-story">
+      <div class="story-photo"><img src="assets/booth.webp" alt="تفاصيل بوث أطياب الكويت" loading="lazy"></div>
+      <div class="story-content">
+        <p class="section-kicker section-kicker-light">عن أطياب الكويت</p>
+        <h2>العطرُ اختيار،<br><em>والأثرُ حكاية.</em></h2>
+        <p>في أطياب الكويت نضع العطر في الواجهة؛ تنوّع في الروائح، واهتمام بالتفاصيل، وتجربة بسيطة من اختيار العطر حتى إتمام الطلب.</p>
+        <a href="#collection" class="story-link">تصفّح المجموعة <span aria-hidden="true">←</span></a>
+      </div>
+      <div class="story-number">02</div>
+    </section>
+
+    <section class="benefits-section atyab-benefits" aria-label="مميزات التسوق">
+      <div class="benefit-item"><span class="benefit-icon">01</span><div><strong>تشكيلة عطرية</strong><small>خيارات تناسب أذواقًا مختلفة</small></div></div>
+      <div class="benefit-item"><span class="benefit-icon">02</span><div><strong>صور وتفاصيل واضحة</strong><small>تعرّف على المنتج قبل الطلب</small></div></div>
+      <div class="benefit-item"><span class="benefit-icon">03</span><div><strong>طلب مباشر</strong><small>أرسل طلبك عبر واتساب</small></div></div>
+    </section>
+
+    <section id="contact" class="contact-section atyab-contact">
+      <div class="contact-inner">
+        <div><p class="section-kicker section-kicker-light">يسعدنا تواصلك</p><h2>عندك استفسار؟<br><em>نحن قريبون.</em></h2><p>تواصل معنا للسؤال عن العطور أو تفاصيل الطلب.</p></div>
+        <a class="button button-light" id="contactWhatsApp" href="#contact">تواصل عبر واتساب <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer atyab-footer">
+    <div class="footer-main">
+      <a class="brand atyab-brand footer-brand" href="#home"><img class="brand-logo" src="assets/logo.webp" alt=""><span class="brand-wordmark"><strong>أطياب الكويت</strong><small>ATYAB AL KUWAIT</small></span></a>
+      <p>نفحات تليق بك.</p>
+      <div class="footer-links"><a href="#home">الرئيسية</a><a href="#collection">العطور</a><a href="#story">عن أطياب</a><a href="#contact">تواصل</a></div>
+      <a id="footerWhatsApp" class="footer-phone" href="#contact">واتساب المتجر</a>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> أطياب الكويت. جميع الحقوق محفوظة.</span><span>ATYAB AL KUWAIT</span></div>
+  </footer>
+
+  <div id="pageOverlay" class="page-overlay" hidden></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="سلة التسوق" aria-hidden="true">
+    <div class="drawer-header"><div><p class="section-kicker">طلبك</p><h2>سلة التسوق</h2><small id="cartItemsCount">0 منتجات</small></div><button id="cartClose" class="icon-button close-button" type="button" aria-label="إغلاق السلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div id="cartItems" class="cart-items"><p class="cart-empty">السلة فارغة حاليًا. أضف العطر الذي أعجبك.</p></div>
+    <div class="cart-footer">
+      <div class="cart-totals"><div><span>الإجمالي</span><strong id="cartSubtotal">0.000 د.ك</strong></div><div id="cartDiscountRow" class="cart-discount-row" hidden><span>الخصم</span><strong id="cartSavings">−0.000 د.ك</strong></div><small id="cartDeliveryNote">رسوم التوصيل تُحدد عند تأكيد الطلب.</small></div>
+      <form id="checkoutForm" class="checkout-form"><h3>بيانات الطلب</h3><label>الاسم الكامل<input id="customerName" type="text" autocomplete="name" maxlength="100" required></label><label>رقم الهاتف<input id="customerPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" required></label><label>طريقة الاستلام<select id="deliveryMethod"><option value="pickup">استلام من المتجر</option><option value="delivery">توصيل</option></select></label><label id="addressWrap" hidden>عنوان التوصيل<textarea id="customerAddress" rows="2" maxlength="300"></textarea></label><button class="button button-primary checkout-button" type="submit">إرسال الطلب عبر واتساب <span aria-hidden="true">↗</span></button><p class="checkout-note">سيُفتح واتساب برسالة تتضمن تفاصيل طلبك. تأكيد الطلب يتم من المتجر.</p></form>
+    </div>
+  </aside>
+
+  <section id="productDialog" class="product-dialog" role="dialog" aria-modal="true" aria-labelledby="dialogProductName" hidden><button id="dialogClose" class="icon-button dialog-close" type="button" aria-label="إغلاق التفاصيل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="dialogContent" class="dialog-content"></div></section>
+
+  <script src="config.js?v=20261212-standalone"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js?v=20261212-standalone"></script>
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=20261212-standalone").catch(error=>console.error("Atyab service worker:",error)));}</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "أطياب الكويت | ATYAB AL KUWAIT",
+  "short_name": "أطياب الكويت",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f0e6",
+  "theme_color": "#3d2b1d",
+  "icons": [
+    {
+      "src": "assets/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}
