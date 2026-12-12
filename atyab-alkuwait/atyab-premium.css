@@ -1,0 +1,657 @@
+/* ATYAB AL KUWAIT — premium typography & interface refinement */
+:root{
+  --font-ar:'IBM Plex Sans Arabic',Tahoma,sans-serif;
+  --font-display:'Noto Naskh Arabic',serif;
+  --font-latin:'Cormorant Garamond',Georgia,serif;
+  --premium-ink:#38291e;
+  --premium-muted:#826f5c;
+  --premium-line:#e4d8c7;
+  --premium-gold:#b49360;
+}
+html{scroll-padding-top:108px}
+body.atyab-site{
+  font-family:var(--font-ar)!important;
+  font-size:15px;
+  font-weight:400;
+  letter-spacing:0;
+  line-height:1.85;
+  color:var(--premium-ink);
+  background:#f8f4ec;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.atyab-site :where(button,input,select,textarea){font-family:var(--font-ar)}
+.atyab-site :where(a,button){-webkit-tap-highlight-color:transparent}
+.atyab-site :where(a,button,input,select,textarea):focus-visible{
+  outline:2px solid #b49360;
+  outline-offset:3px;
+}
+.atyab-site .topline{
+  min-height:32px;
+  height:32px;
+  background:#2c2119;
+  border-bottom:1px solid rgba(212,183,137,.25);
+}
+.atyab-site .topline-inner{
+  gap:17px;
+  font-family:var(--font-ar);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.1px;
+}
+.atyab-site .topline-inner i{background:#c9a975;width:3px;height:3px}
+.atyab-header{
+  border-bottom:1px solid rgba(99,73,46,.12);
+  background:rgba(250,247,241,.94);
+  box-shadow:0 7px 24px rgba(49,34,20,.035);
+}
+.atyab-header .header-inner{
+  min-height:82px;
+  max-width:1380px;
+  gap:clamp(14px,2.4vw,32px);
+}
+.atyab-brand{gap:12px}
+.atyab-brand .brand-logo{
+  width:51px;height:51px;border-radius:50%;
+  border:1px solid rgba(180,147,96,.52);
+  box-shadow:0 4px 13px rgba(49,34,20,.09);
+}
+.atyab-brand .brand-wordmark strong{
+  font-family:var(--font-display)!important;
+  font-size:22px;
+  font-weight:700;
+  line-height:1.3;
+  letter-spacing:0;
+  color:#3b291c;
+}
+.atyab-brand .brand-wordmark small{
+  margin-top:2px;
+  font-family:var(--font-latin);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:2.5px;
+  color:#a18150;
+}
+.atyab-header .main-nav{gap:clamp(16px,2.35vw,33px)}
+.atyab-header .main-nav a{
+  font-family:var(--font-ar);
+  font-size:13px;
+  font-weight:600;
+  color:#65513d;
+  transition:color .2s ease;
+}
+.atyab-header .main-nav a:after{height:2px;border-radius:2px}
+.atyab-header .icon-button{
+  width:42px;height:42px;border-radius:50%;
+  background:#f8f4ec;
+  border-color:#e0d4c2;
+  color:#4b3523;
+}
+.atyab-header .cart-button{
+  background:#493321;
+  border-color:#493321;
+  color:#fff8ed;
+}
+.atyab-hero{
+  min-height:640px;
+  background:#302218;
+}
+.atyab-hero .hero-content{
+  min-height:640px;
+  max-width:1380px;
+  padding:78px clamp(24px,6.5vw,94px) 84px;
+}
+.atyab-hero .hero-photo img{
+  object-position:center 48%;
+  opacity:.88;
+  filter:saturate(.88) contrast(1.04);
+}
+.atyab-hero .hero-shade{
+  background:
+    linear-gradient(90deg,rgba(30,20,13,.94) 0%,rgba(42,28,18,.82) 43%,rgba(42,28,18,.43) 76%,rgba(42,28,18,.2) 100%),
+    linear-gradient(0deg,rgba(24,16,10,.46),transparent 48%);
+}
+.atyab-hero .hero-copy{max-width:650px}
+.atyab-hero .hero-kicker{
+  margin-bottom:17px;
+  font-family:var(--font-latin);
+  font-size:12px;
+  letter-spacing:3px;
+  color:#e0c69a;
+}
+.atyab-hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(64px,7.2vw,94px);
+  font-weight:700;
+  line-height:1.35;
+  letter-spacing:0;
+  text-shadow:0 4px 24px rgba(0,0,0,.12);
+}
+.atyab-hero h1 em{color:#e4c99b}
+.atyab-hero .hero-description{
+  max-width:510px;
+  margin:18px 0 27px;
+  font-size:15px;
+  font-weight:400;
+  line-height:2.05;
+  color:rgba(250,241,225,.88);
+}
+.atyab-site .button{
+  min-height:49px;
+  padding:11px 24px;
+  border-radius:7px;
+  font-family:var(--font-ar);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:0;
+  transition:transform .22s ease,background .22s ease,box-shadow .22s ease;
+}
+.atyab-site .button-primary{
+  background:linear-gradient(135deg,#d3b783,#b79662);
+  color:#302116;
+  box-shadow:0 9px 22px rgba(14,9,5,.2);
+}
+.atyab-site .button-primary:hover{
+  background:linear-gradient(135deg,#e0c99e,#c5a572);
+  box-shadow:0 12px 26px rgba(14,9,5,.24);
+}
+.atyab-site .hero-text-link{
+  font-size:13px;
+  font-weight:600;
+}
+.atyab-site .hero-footnote{
+  margin-top:37px;
+  font-size:11px;
+  color:#d9c9b2;
+}
+.atyab-site .hero-brand-card{
+  border-radius:9px;
+  padding:11px 12px 13px;
+  border-color:rgba(222,196,151,.45);
+}
+.atyab-site .hero-brand-card img{
+  width:112px;height:112px;
+  border-radius:5px;
+}
+.atyab-site .hero-index{font-family:var(--font-latin);letter-spacing:2.2px}
+.atyab-section{
+  max-width:1380px;
+  padding:76px clamp(22px,5.6vw,76px) 50px;
+}
+.atyab-section-heading{margin-bottom:27px;gap:24px}
+.atyab-section-heading .section-kicker{
+  margin-bottom:7px;
+  font-family:var(--font-ar);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:0;
+}
+.atyab-section-heading h2{
+  font-family:var(--font-display);
+  font-size:clamp(36px,4.2vw,51px);
+  font-weight:700;
+  line-height:1.45;
+  letter-spacing:0;
+}
+.atyab-section-heading h2 em{color:#a27c49}
+.atyab-section-heading .section-description{
+  font-family:var(--font-ar);
+  font-size:13px;
+  line-height:2;
+  color:#7e6d5c;
+}
+.atyab-filters{gap:9px}
+.atyab-site .filter-chip{
+  min-height:39px;
+  padding:7px 17px;
+  border-radius:24px;
+  border-color:#ddd0bd;
+  background:rgba(255,252,247,.55);
+  font-size:12px;
+  font-weight:600;
+  color:#725d46;
+}
+.atyab-site .filter-chip.active{
+  background:#473321;
+  border-color:#473321;
+  color:#fff9ef;
+  box-shadow:0 5px 13px rgba(50,34,19,.12);
+}
+.atyab-collection{
+  padding:76px 0 84px;
+  background:#f0e9de;
+  border-top:1px solid #e4d8c7;
+  border-bottom:1px solid #e4d8c7;
+}
+.atyab-collection .collection-inner{
+  max-width:1380px;
+  padding:0 clamp(22px,5.6vw,76px);
+}
+.atyab-collection .collection-heading{margin-bottom:24px}
+.atyab-collection .collection-meta{font-size:11px;gap:12px}
+.atyab-collection .collection-mark{
+  border-radius:5px;
+  padding:8px 11px;
+  font-family:var(--font-latin);
+}
+.collection-note{
+  margin-bottom:26px;
+  font-family:var(--font-ar);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0;
+}
+.atyab-products{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+.atyab-site .product-card{
+  padding:13px 13px 16px;
+  border:1px solid #e5dac9;
+  border-radius:13px;
+  background:#fffdf9;
+  box-shadow:0 8px 25px rgba(58,40,23,.055);
+  animation:atyab-card-in .45s ease both;
+}
+.atyab-site .product-card:hover{
+  transform:translateY(-4px);
+  border-color:#cdb991;
+  box-shadow:0 17px 34px rgba(58,40,23,.105);
+}
+.atyab-site .product-category{
+  margin:0 0 10px;
+  padding:4px 10px;
+  border-radius:20px;
+  background:#f2ebdf;
+  color:#98764a;
+  font-family:var(--font-ar);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:0;
+}
+.atyab-site .product-photo{
+  aspect-ratio:4/4.7;
+  padding:8px!important;
+  border:1px solid #eee6db!important;
+  border-radius:9px!important;
+  background:linear-gradient(145deg,#fbf8f2,#f1eadd)!important;
+  box-shadow:none!important;
+}
+.atyab-site .product-photo img{
+  border:0!important;
+  padding:0!important;
+  border-radius:5px!important;
+  background:transparent!important;
+  object-fit:contain!important;
+  mix-blend-mode:normal!important;
+}
+.atyab-site .product-name{
+  margin:14px 2px 4px;
+  font-family:var(--font-display);
+  font-size:22px;
+  line-height:1.45;
+  font-weight:700;
+  color:#3b2b1f;
+}
+.atyab-site .product-description{
+  min-height:40px;
+  margin:0 2px 7px;
+  font-family:var(--font-ar);
+  font-size:12px;
+  line-height:1.85;
+  color:#847461;
+}
+.atyab-site .product-size{
+  margin:0 2px 7px;
+  padding:3px 9px;
+  border-radius:4px;
+  background:#f3ecdf;
+  color:#8b6e48;
+  font-family:var(--font-ar);
+  font-size:10px;
+  font-weight:500;
+}
+.atyab-site .product-price{margin:6px 2px 12px}
+.atyab-site .regular-price{
+  font-family:var(--font-latin);
+  font-size:20px;
+  font-weight:700;
+}
+.atyab-site .price-unavailable{
+  font-family:var(--font-ar);
+  font-size:12px;
+  font-weight:500;
+  color:#90734d;
+}
+.atyab-site .product-actions{gap:8px}
+.atyab-site .product-detail-button,
+.atyab-site .product-add-button{
+  min-height:41px;
+  padding:8px 10px;
+  border-radius:6px;
+  font-family:var(--font-ar);
+  font-size:11px;
+  font-weight:600;
+}
+.atyab-site .product-detail-button{
+  border-color:#dfd2c0;
+  background:#fffdf9;
+  color:#6b543c;
+}
+.atyab-site .product-detail-button:hover{
+  border-color:#c6ad82;
+  background:#f8f2e9;
+}
+.atyab-site .product-add-button{
+  border-color:#48321f;
+  background:#48321f;
+  color:#fff9f0;
+}
+.atyab-site .product-add-button:hover{
+  background:#65492e;
+  border-color:#65492e;
+}
+.atyab-site .product-skeleton{
+  border-radius:13px;
+  border-color:#e5dac9;
+}
+.atyab-story{
+  min-height:450px;
+  background:#302116;
+}
+.atyab-story:before{
+  background:linear-gradient(90deg,rgba(35,24,16,.97),rgba(48,32,20,.86) 60%,rgba(48,32,20,.72));
+}
+.atyab-story .story-content{
+  padding-top:78px;
+  padding-bottom:78px;
+}
+.atyab-story .section-kicker{
+  font-family:var(--font-ar);
+  font-size:12px;
+}
+.atyab-story h2{
+  font-family:var(--font-display);
+  font-size:clamp(38px,4vw,54px);
+  line-height:1.55;
+}
+.atyab-story p:not(.section-kicker){
+  font-family:var(--font-ar);
+  font-size:14px;
+  line-height:2.1;
+  color:#e0d3c1;
+}
+.atyab-story .story-link{
+  font-family:var(--font-ar);
+  font-size:13px;
+}
+.atyab-benefits{
+  max-width:1380px;
+  padding:39px clamp(22px,5.6vw,76px);
+  gap:13px;
+}
+.atyab-benefits .benefit-item{
+  padding:17px 19px;
+  border:1px solid #e7dccb;
+  border-radius:11px;
+  background:#fffaf3;
+  gap:13px;
+}
+.atyab-benefits .benefit-icon{
+  width:39px;height:39px;
+  background:#f0e6d6;
+  color:#9a7848;
+  font-family:var(--font-latin);
+  font-size:12px;
+}
+.atyab-benefits .benefit-item strong{
+  font-family:var(--font-ar);
+  font-size:13px;
+  font-weight:700;
+}
+.atyab-benefits .benefit-item small{
+  font-family:var(--font-ar);
+  font-size:11px;
+  color:#8b7864;
+}
+.atyab-contact{
+  background:linear-gradient(115deg,#dfcfb4,#d2bc98);
+}
+.atyab-contact .contact-inner{
+  max-width:1380px;
+  padding:57px clamp(22px,5.6vw,76px);
+}
+.atyab-contact .section-kicker{
+  font-family:var(--font-ar);
+  font-size:12px;
+}
+.atyab-contact h2{
+  font-family:var(--font-display);
+  font-size:clamp(38px,4vw,51px);
+  line-height:1.5;
+}
+.atyab-contact p:not(.section-kicker){
+  font-family:var(--font-ar);
+  font-size:13px;
+}
+.atyab-site .button-light{
+  border-radius:7px;
+  box-shadow:0 8px 20px rgba(55,37,19,.12);
+}
+.atyab-footer{background:#2b1e15}
+.atyab-footer .footer-main{
+  max-width:1380px;
+  padding:31px clamp(22px,5.6vw,76px);
+}
+.atyab-footer .brand-logo{
+  width:45px;height:45px;border-radius:50%;
+  border:1px solid rgba(207,176,125,.4);
+}
+.atyab-footer .brand-wordmark strong{
+  font-family:var(--font-display)!important;
+  font-size:18px;
+}
+.atyab-footer .brand-wordmark small{
+  font-family:var(--font-latin);
+  font-size:10px;
+  letter-spacing:2px;
+}
+.atyab-footer .footer-main>p{
+  font-family:var(--font-display);
+  font-size:17px;
+  font-style:normal;
+}
+.atyab-footer .footer-links a,
+.atyab-footer .footer-phone{
+  font-family:var(--font-ar);
+  font-size:11px;
+}
+.atyab-footer .footer-bottom{
+  max-width:1380px;
+  padding:14px clamp(22px,5.6vw,76px);
+  font-family:var(--font-ar);
+  font-size:10px;
+}
+.atyab-site .cart-drawer{
+  font-family:var(--font-ar);
+  border-inline-start:1px solid #e0d2bf;
+}
+.atyab-site .drawer-header h2,
+.atyab-site .checkout-form h3{
+  font-family:var(--font-display)!important;
+  font-weight:700;
+}
+.atyab-site .checkout-form label,
+.atyab-site .checkout-form input,
+.atyab-site .checkout-form select,
+.atyab-site .checkout-form textarea{
+  font-family:var(--font-ar);
+}
+.atyab-site .product-dialog,
+.atyab-site .dialog-details h2{
+  font-family:var(--font-ar);
+}
+.atyab-site .dialog-details h2{
+  font-family:var(--font-display)!important;
+  line-height:1.5;
+}
+.atyab-site .checkout-button{width:100%}
+
+/* Admin panel typography and controls */
+body.admin-page{
+  font-family:var(--font-ar)!important;
+  background:#f8f4ec!important;
+  color:#38291e!important;
+}
+.admin-page .admin-shell{max-width:1120px!important;padding:30px 20px 54px!important}
+.admin-page .admin-topbar,
+.admin-page .panel{
+  border:1px solid #e4d8c7!important;
+  border-radius:13px!important;
+  background:#fffdf9!important;
+  box-shadow:0 10px 30px rgba(58,40,23,.055)!important;
+}
+.admin-page .admin-topbar{padding:16px 20px!important}
+.admin-page .brand-wordmark strong{
+  font-family:var(--font-display)!important;
+  font-size:22px;
+  color:#3b291c!important;
+}
+.admin-page .brand-wordmark small{
+  font-family:var(--font-latin)!important;
+  font-size:10px;
+  letter-spacing:2px;
+}
+.admin-page .notice{
+  border:1px solid #e2d4bf!important;
+  border-radius:9px!important;
+  background:#f1e9dc!important;
+  color:#684c30!important;
+  font-family:var(--font-ar)!important;
+}
+.admin-page .panel{padding:27px!important;margin-top:19px!important}
+.admin-page .panel h2{
+  font-family:var(--font-display)!important;
+  font-size:25px!important;
+  line-height:1.5;
+}
+.admin-page .eyebrow{
+  font-family:var(--font-ar)!important;
+  font-weight:600!important;
+}
+.admin-page .field label{
+  font-family:var(--font-ar)!important;
+  font-size:13px;
+  font-weight:600;
+}
+.admin-page input,
+.admin-page textarea,
+.admin-page select{
+  min-height:45px;
+  border:1px solid #dfd2c0!important;
+  border-radius:7px!important;
+  background:#fffefa!important;
+  color:#38291e!important;
+  font-family:var(--font-ar)!important;
+}
+.admin-page textarea{min-height:95px}
+.admin-page input:focus,
+.admin-page textarea:focus,
+.admin-page select:focus{
+  border-color:#b49360!important;
+  box-shadow:0 0 0 3px rgba(180,147,96,.14)!important;
+}
+.admin-page .btn{
+  min-height:43px;
+  padding:9px 17px;
+  border-radius:7px!important;
+  border-color:#493321!important;
+  background:#493321!important;
+  color:#fff8ed!important;
+  font-family:var(--font-ar)!important;
+  font-weight:600;
+}
+.admin-page .btn.alt{
+  border-color:#ddcfbb!important;
+  background:#fffdf8!important;
+  color:#634a32!important;
+}
+.admin-page .btn.danger{
+  background:#965f50!important;
+  border-color:#965f50!important;
+}
+.admin-page .row{
+  border:1px solid #e8ddce;
+  border-radius:9px;
+  padding:12px;
+  margin:9px 0;
+  background:#fffaf2;
+}
+.admin-page .row img{border-radius:6px;object-fit:cover}
+@media(max-width:850px){
+  .atyab-header .header-inner{min-height:74px}
+  .atyab-hero,.atyab-hero .hero-content{min-height:590px}
+  .atyab-hero .hero-content{padding:66px 25px 77px}
+  .atyab-hero h1{font-size:clamp(58px,9vw,76px)}
+  .atyab-section{padding:58px 22px 38px}
+  .atyab-collection{padding:58px 0 66px}
+  .atyab-collection .collection-inner{padding:0 22px}
+  .atyab-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .atyab-site .product-card{padding:10px 10px 13px}
+  .atyab-site .product-name{font-size:19px;margin-top:12px}
+  .atyab-site .product-description{font-size:11px;min-height:38px}
+  .atyab-site .product-detail-button,
+  .atyab-site .product-add-button{font-size:10px;padding-inline:8px}
+  .atyab-story .story-content{padding:59px 27px 74px}
+  .atyab-benefits{padding:26px 22px;grid-template-columns:1fr;gap:9px}
+  .atyab-benefits .benefit-item{border:1px solid #e7dccb;border-radius:9px;padding:13px 14px}
+  .atyab-contact .contact-inner{padding:45px 22px}
+}
+@media(max-width:480px){
+  .atyab-header .header-inner{padding-inline:12px;gap:8px}
+  .atyab-header .header-actions{gap:5px}
+  .atyab-header .icon-button{width:38px;height:38px}
+  .atyab-brand{gap:8px}
+  .atyab-brand .brand-logo{width:42px;height:42px}
+  .atyab-brand .brand-wordmark strong{font-size:17px}
+  .atyab-brand .brand-wordmark small{font-size:8px;letter-spacing:1.4px}
+  .atyab-hero,.atyab-hero .hero-content{min-height:565px}
+  .atyab-hero .hero-content{padding:59px 19px 72px}
+  .atyab-hero h1{font-size:56px;line-height:1.42}
+  .atyab-hero .hero-description{font-size:13px;line-height:2}
+  .atyab-site .button{min-height:45px;padding:10px 18px;font-size:12px}
+  .atyab-site .hero-footnote{margin-top:27px;font-size:10px}
+  .atyab-site .hero-brand-card img{width:67px;height:67px}
+  .atyab-section{padding:49px 17px 32px}
+  .atyab-section-heading h2{font-size:36px}
+  .atyab-section-heading .section-description{font-size:12px}
+  .atyab-collection{padding:48px 0 57px}
+  .atyab-collection .collection-inner{padding:0 15px}
+  .atyab-products{gap:10px}
+  .atyab-site .product-card{padding:8px 8px 10px;border-radius:10px}
+  .atyab-site .product-photo{padding:6px!important;border-radius:7px!important}
+  .atyab-site .product-name{font-size:17px;line-height:1.5}
+  .atyab-site .product-description{font-size:10px;line-height:1.75;min-height:34px}
+  .atyab-site .product-size{font-size:9px}
+  .atyab-site .product-detail-button,
+  .atyab-site .product-add-button{min-height:38px;font-size:9.5px;gap:4px;padding:7px 5px}
+  .atyab-site .product-price{margin:5px 2px 9px}
+  .atyab-site .regular-price{font-size:17px}
+  .atyab-site .price-unavailable{font-size:10px}
+  .atyab-story .story-content{padding:50px 21px 74px}
+  .atyab-story h2{font-size:38px}
+  .atyab-benefits{padding:22px 17px}
+  .atyab-contact .contact-inner{padding:42px 18px}
+  .atyab-contact h2{font-size:38px}
+  .atyab-footer .footer-main{padding:26px 18px}
+  .atyab-footer .footer-bottom{padding:13px 18px}
+  .admin-page .admin-shell{padding:15px 12px 36px!important}
+  .admin-page .admin-topbar{padding:12px!important;gap:10px}
+  .admin-page .brand-wordmark strong{font-size:17px!important}
+  .admin-page .brand-logo{width:42px!important;height:42px!important}
+  .admin-page .panel{padding:17px!important}
+  .admin-page .panel h2{font-size:21px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .atyab-site *, .admin-page *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
