@@ -1,2 +1,2 @@
-/* أطياب الكويت — إعدادات الواجهة العامة فقط. */
-window.ATYAB_CONFIG={supabaseUrl:"",supabaseAnonKey:"",whatsappNumber:"",storeName:"أطياب الكويت"};
+/* أطياب الكويت — لا توجد مفاتيح سرية في واجهة المتجر. */
+window.ATYAB_CONFIG={storeName:"أطياب الكويت",whatsappNumber:""};
