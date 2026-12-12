@@ -572,10 +572,21 @@
     if (errorBox) errorBox.hidden = true;
     root.setAttribute('aria-busy', 'true');
 
+    if (!config.supabaseUrl || !config.supabaseAnonKey) {
+      state.products = [
+        { id: 'sample-prestige', name_ar: 'PRESTIGE', description_short: 'عطر أطياب الكويت — 100 مل', description: 'صورة تجريبية للمنتج. السعر عند الطلب.', price_kwd: null, size: '100 مل', category: 'عطور', image_url: 'assets/prestige.webp', status: 'published', sort_order: 1 },
+        { id: 'sample-second', name_ar: 'العطر الثاني', description_short: '100 مل', description: 'صورة تجريبية للمنتج. السعر عند الطلب.', price_kwd: null, size: '100 مل', category: 'عطور', image_url: 'assets/perfume-clear.webp', status: 'published', sort_order: 2 }
+      ];
+      renderCategoryFilters();
+      renderProducts();
+      renderCart();
+      setText('#resultCount', 'عطران تجريبيان');
+      root.setAttribute('aria-busy', 'false');
+      return;
+    }
+
     try {
-      if (!config.supabaseUrl || !config.supabaseAnonKey) {
-        throw new Error('Store configuration is incomplete.');
-      }
+      if (!window.supabase) throw new Error('Supabase client did not load.');
       if (!window.supabase) throw new Error('Supabase client did not load.');
 
       state.db = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey, {
