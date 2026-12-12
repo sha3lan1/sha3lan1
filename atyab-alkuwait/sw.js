@@ -1,10 +1,12 @@
-const CACHE_NAME = 'atyab-alkuwait-standalone-v1';
+const CACHE_NAME = 'atyab-alkuwait-neon-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css?v=20261212-standalone',
-  './app.js?v=20261212-standalone',
+  './app.js?v=neon-3',
+  './admin.js?v=neon-3',
   './config.js',
+  './neon-bootstrap.js',
   './manifest.webmanifest',
   './assets/logo.webp'
 ];
