@@ -1,25 +1,17 @@
 import { createClient } from "https://esm.sh/@neon/neon-js@latest/supabase";
 const cfg=window.ATYAB_CONFIG||{};
-const url=cfg.neonDatabaseUrl||cfg.supabaseUrl;
-if(!url){console.error("Neon database URL missing");}
-else{
-  const client=createClient(url,{auth:{allowAnonymous:true}});
-  client.storage={from:()=>({
-    async upload(path,file){
-      try{
-        const data=await new Promise((resolve,reject)=>{
-          const img=new Image(),reader=new FileReader();
-          reader.onload=()=>{img.onload=()=>{const max=1200,scale=Math.min(max/img.width,max/img.height,1),c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext("2d").drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",.78));};img.onerror=reject;img.src=reader.result;};
-          reader.onerror=reject;reader.readAsDataURL(file);
-        });
-        localStorage.setItem("atyab-image:"+path,data);
-        return {data:{path},error:null};
-      }catch(error){return {data:null,error};}
-    },
-    getPublicUrl(path){return {data:{publicUrl:localStorage.getItem("atyab-image:"+path)||""}}}
-  })};
-  window.supabase={createClient:()=>client};
+try{
+  if(!cfg.neonDatabaseUrl)throw new Error("Neon database URL missing.");
+  const client=createClient(cfg.neonDatabaseUrl,{auth:{allowAnonymous:true}});
+  window.ATYAB_DB=client;
+  window.ATYAB_DB_READY=Promise.resolve(client);
+  const isAdmin=location.pathname.toLowerCase().endsWith("/admin.html");
   const script=document.createElement("script");
-  script.src=location.pathname.endsWith("admin.html")?"admin.js?v=neon-2":"app.js?v=neon-2";
+  script.src=isAdmin?"admin.js?v=neon-3":"app.js?v=neon-3";
+  script.onerror=()=>{const n=document.getElementById("notice");if(n)n.textContent="تعذر تحميل ملفات المتجر. حدّث الصفحة."};
   document.body.appendChild(script);
+}catch(error){
+  console.error("Atyab Neon initialization failed:",error);
+  const n=document.getElementById("notice")||document.getElementById("productsError");
+  if(n){n.textContent="تعذر الاتصال بقاعدة المتجر. حاول تحديث الصفحة.";n.hidden=false}
 }
