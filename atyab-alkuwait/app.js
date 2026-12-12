@@ -572,41 +572,15 @@
     if (errorBox) errorBox.hidden = true;
     root.setAttribute('aria-busy', 'true');
 
-    if (!config.supabaseUrl || !config.supabaseAnonKey) {
-      state.products = [
-        { id: 'sample-prestige', name_ar: 'PRESTIGE', description_short: 'عطر أطياب الكويت — 100 مل', description: 'صورة تجريبية للمنتج. السعر عند الطلب.', price_kwd: null, size: '100 مل', category: 'عطور', image_url: 'assets/prestige.webp', status: 'published', sort_order: 1 },
-        { id: 'sample-second', name_ar: 'العطر الثاني', description_short: '100 مل', description: 'صورة تجريبية للمنتج. السعر عند الطلب.', price_kwd: null, size: '100 مل', category: 'عطور', image_url: 'assets/perfume-clear.webp', status: 'published', sort_order: 2 }
-      ];
-      renderCategoryFilters();
-      renderProducts();
-      renderCart();
-      setText('#resultCount', 'عطران تجريبيان');
-      root.setAttribute('aria-busy', 'false');
-      return;
-    }
-
     try {
-      if (!window.supabase) throw new Error('Supabase client did not load.');
-      if (!window.supabase) throw new Error('Supabase client did not load.');
-
-      state.db = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey, {
-        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
-      });
-      const { data: storeSettings } = await state.db
-        .from('atyab_kw_settings')
-        .select('whatsapp_number,theme_json')
-        .eq('id', 'main')
-        .maybeSingle();
+      const [settingsResponse, productsResponse] = await Promise.all([
+        fetch('/api/settings', { cache: 'no-store' }),
+        fetch('/api/products', { cache: 'no-store' })
+      ]);
+      if (!settingsResponse.ok || !productsResponse.ok) throw new Error('تعذر تحميل بيانات المتجر.');
+      const storeSettings = await settingsResponse.json();
       if (storeSettings) applyStoreSettings(storeSettings);
-
-      const { data, error } = await state.db
-        .from('atyab_kw_products')
-        .select('id,name_ar,description_short,description,price_kwd,size,category,image_url,status,sort_order,created_at')
-        .eq('status', 'published')
-        .order('sort_order', { ascending: true })
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
+      const data = await productsResponse.json();
       state.products = Array.isArray(data) ? data : [];
       state.cart = state.cart.filter(item => state.products.some(product => String(product.id) === String(item.id)));
       persistCart();
