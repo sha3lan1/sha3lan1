@@ -41,10 +41,30 @@ alter table public.atyab_kw_settings enable row level security;
 drop policy if exists atyab_admin_self_read on public.atyab_kw_admins;
 create policy atyab_admin_self_read on public.atyab_kw_admins
 for select to authenticated using (user_id=auth.user_id());
+-- Atomic first-admin claim: serializes setup so only one account can become the first administrator.
+create or replace function public.atyab_kw_claim_first_admin()
+returns boolean
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $
+declare
+  caller_id text;
+begin
+  caller_id := auth.user_id();
+  if caller_id is null then return false; end if;
+  perform pg_advisory_xact_lock(hashtext('atyab_kw_first_admin'));
+  if exists (select 1 from public.atyab_kw_admins) then
+    return exists (select 1 from public.atyab_kw_admins where user_id = caller_id);
+  end if;
+  insert into public.atyab_kw_admins(user_id) values(caller_id);
+  return true;
+end;
+$;
+revoke all on function public.atyab_kw_claim_first_admin() from public;
+grant execute on function public.atyab_kw_claim_first_admin() to authenticated;
 drop policy if exists atyab_first_admin_bootstrap on public.atyab_kw_admins;
-create policy atyab_first_admin_bootstrap on public.atyab_kw_admins
-for insert to authenticated
-with check (user_id=auth.user_id() and public.atyab_kw_is_setup_required());
+revoke insert on public.atyab_kw_admins from authenticated;
 
 drop policy if exists atyab_products_public_read on public.atyab_kw_products;
 create policy atyab_products_public_read on public.atyab_kw_products
@@ -66,6 +86,6 @@ with check (public.atyab_kw_is_admin());
 grant usage on schema public to anonymous, authenticated;
 grant select on public.atyab_kw_products, public.atyab_kw_settings to anonymous, authenticated;
 grant insert, update, delete on public.atyab_kw_products, public.atyab_kw_settings to authenticated;
-grant select, insert on public.atyab_kw_admins to authenticated;
+grant select on public.atyab_kw_admins to authenticated;
 grant execute on function public.atyab_kw_is_admin() to authenticated;
 grant execute on function public.atyab_kw_is_setup_required() to anonymous, authenticated;
