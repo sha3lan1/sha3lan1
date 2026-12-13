@@ -7,7 +7,7 @@ try{
   window.ATYAB_DB_READY=Promise.resolve(client);
   const isAdmin=location.pathname.toLowerCase().endsWith("/admin.html");
   const script=document.createElement("script");
-  script.src=isAdmin?"admin.js?v=neon-3":"app.js?v=neon-3";
+  script.src=isAdmin?"admin.js?v=neon-4":"app.js?v=neon-3";
   script.onerror=()=>{const n=document.getElementById("notice");if(n)n.textContent="تعذر تحميل ملفات المتجر. حدّث الصفحة."};
   document.body.appendChild(script);
 }catch(error){
